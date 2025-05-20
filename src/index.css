@@ -1,1 +1,14 @@
 @import "tailwindcss";
+@plugin "daisyui";
+
+@import url("https://fonts.googleapis.com/css2?family=Rancho");
+
+@import url("https://fonts.googleapis.com/css2?family=Raleway");
+
+.rancho {
+  font-family: "Rancho", cursive;
+}
+
+.raleway {
+  font-family: "Raleway", sans-serif;
+}
