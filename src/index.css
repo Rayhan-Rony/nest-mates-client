@@ -12,3 +12,12 @@
 .raleway {
   font-family: "Raleway", sans-serif;
 }
+.swiper-button-next,
+.swiper-button-prev {
+  z-index: 30 !important;
+  color: #fff !important;
+}
+
+.swiper-pagination {
+  z-index: 30 !important;
+}
