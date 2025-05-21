@@ -1,11 +1,15 @@
 import React from "react";
 import Banner from "../components/Banner";
+import FeaturedPost from "../components/FeaturedPost";
+import { useLoaderData } from "react-router";
 
 const Home = () => {
+  const posts = useLoaderData();
+  console.log(posts);
   return (
     <div>
       <Banner></Banner>
-      <h1>this is home</h1>
+      <FeaturedPost posts={posts}></FeaturedPost>
     </div>
   );
 };

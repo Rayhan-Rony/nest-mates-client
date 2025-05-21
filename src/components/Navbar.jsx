@@ -25,7 +25,7 @@ const Navbar = () => {
     </>
   );
   return (
-    <div className="bg-[#46344E] ">
+    <div className=" bg-linear-to-l from-[#871E3F] via-[#062369] to-[#000A25] ">
       <div className="navbar max-w-11/12 mx-auto  shadow-sm text-white">
         <div className="navbar-start">
           <div className="dropdown">
@@ -48,7 +48,7 @@ const Navbar = () => {
             </div>
             <ul
               tabIndex={0}
-              className="menu menu-sm dropdown-content bg-[#002349] rounded-box z-1 mt-3 w-52 p-2 shadow"
+              className="menu menu-sm dropdown-content bg-[#46344E] rounded-box z-1 mt-3 w-52 p-2 shadow"
             >
               {links}
             </ul>
