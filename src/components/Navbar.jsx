@@ -1,7 +1,10 @@
-import React from "react";
+import React, { use } from "react";
 import { NavLink } from "react-router";
+import { AuthContext } from "../provider/AuthProvider";
 
 const Navbar = () => {
+  const userInfo = use(AuthContext);
+  console.log(userInfo);
   const links = (
     <>
       <li>
@@ -62,6 +65,7 @@ const Navbar = () => {
         </div>
         <div className="navbar-end">
           <a className="btn">Button</a>
+          {userInfo?.user?.email}
         </div>
       </div>
     </div>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { LuCircle } from "react-icons/lu";
 
 import { FaArrowRight } from "react-icons/fa";
+import { Link } from "react-router";
 
 const FeatureCard = ({ post }) => {
   const [truncateText, setTruncateText] = useState("");
@@ -38,13 +39,14 @@ const FeatureCard = ({ post }) => {
         </p>
         <p className="text-justify raleway">{truncateText}...</p>
         <div className="card-actions justify-end ">
-          <div className=" badge flex items-center p-4 border-none hover:text-[#F79E02]   bg-[#F79E02] rounded-lg text-white font-bold hover:bg-linear-to-r from-[#871E3F] to-[#000A25] hover:cursor-pointer raleway  ">
-            <div>See More</div>
-            <FaArrowRight className="mt-1" />
-          </div>
+          <Link to={`/featuredPostDetails/${post?._id}`}>
+            <div className=" badge flex items-center p-4 border-none hover:text-[#F79E02]   bg-[#F79E02] rounded-lg text-white font-bold hover:bg-linear-to-r from-[#871E3F] to-[#000A25] hover:cursor-pointer raleway  ">
+              <div>See More</div>
+              <FaArrowRight className="mt-1" />
+            </div>
+          </Link>
         </div>
       </div>
-      {/* <Button text={"See More"} width={"w-full"} type={""}></Button> */}
     </div>
   );
 };

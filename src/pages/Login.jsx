@@ -1,15 +1,20 @@
-import React from "react";
+import React, { useContext } from "react";
 import Button from "../components/Button";
 import InputField from "../components/InputField";
+import { AuthContext } from "../provider/AuthProvider";
 
 const Login = () => {
+  const { signInUser } = useContext(AuthContext);
   const handleLogin = (e) => {
     e.preventDefault();
     const form = e.target;
     const data = new FormData(form);
     console.log(data.entries());
-    const formEntries = Object.fromEntries(data.entries());
-    console.log(formEntries);
+    const { email, password } = Object.fromEntries(data.entries());
+    // console.log(formEntries);
+    signInUser(email, password)
+      .then((result) => console.log(result))
+      .catch((error) => console.log(error));
   };
   return (
     <div

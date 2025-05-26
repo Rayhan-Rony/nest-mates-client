@@ -1,8 +1,25 @@
-import React from "react";
+import React, { use } from "react";
 import InputField from "../components/InputField";
 import Button from "../components/Button";
+import { AuthContext } from "../provider/AuthProvider";
 
 const SignUp = () => {
+  const { signUpUser } = use(AuthContext);
+  const handleSignUp = (e) => {
+    e.preventDefault();
+    console.log("oi");
+    const form = e.target;
+    const data = new FormData(form);
+    const { name, email, photo, password } = Object.fromEntries(data.entries());
+    console.log(name, email, photo, password);
+    signUpUser(email, password)
+      .then((result) => {
+        console.log(result);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
   return (
     <div>
       <div
@@ -18,7 +35,7 @@ const SignUp = () => {
             </h1>
 
             <div className=" ">
-              <form className="space-y-4">
+              <form className="space-y-4" onSubmit={handleSignUp}>
                 <InputField
                   className=""
                   legend={"Name"}
@@ -52,6 +69,14 @@ const SignUp = () => {
                   type={"submit"}
                 ></Button>
               </form>
+              <div className="mt-6">
+                <Button
+                  text={"Log in with Google"}
+                  width={"w-full"}
+                  type={""}
+                  google={true}
+                ></Button>
+              </div>
             </div>
           </div>
         </div>

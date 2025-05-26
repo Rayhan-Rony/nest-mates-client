@@ -17,7 +17,7 @@ const FeaturedPost = ({ posts }) => {
           </p>
         </div>
         <div className="grid md:grid-cols-3 grid-cols-1 gap-8">
-          {posts.map((post) => (
+          {posts?.map((post) => (
             <FeatureCard key={post._id} post={post}></FeatureCard>
           ))}
         </div>

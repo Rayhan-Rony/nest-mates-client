@@ -3,6 +3,9 @@ import MainLayout from "../layouts/mainlayout";
 import Home from "../pages/Home";
 import Login from "../pages/Login";
 import SignUp from "../pages/SignUp";
+import FeaturedPostDetails from "../pages/FeaturedPostDetails";
+import LoadingPage from "../pages/LoadingPage";
+import PrivateRoutes from "./PrivateRoutes";
 
 const router = createBrowserRouter([
   {
@@ -21,6 +24,20 @@ const router = createBrowserRouter([
       {
         path: "/signup",
         Component: SignUp,
+      },
+      {
+        path: "/featuredPostDetails/:id",
+        loader: ({ params }) =>
+          fetch(`http://localhost:3000/featuredPost/${params.id}`),
+        element: (
+          <PrivateRoutes>
+            <FeaturedPostDetails></FeaturedPostDetails>
+          </PrivateRoutes>
+        ),
+      },
+      {
+        path: "/l",
+        Component: LoadingPage,
       },
     ],
   },
