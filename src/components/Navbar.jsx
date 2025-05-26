@@ -3,8 +3,13 @@ import { NavLink } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 
 const Navbar = () => {
-  const userInfo = use(AuthContext);
-  console.log(userInfo);
+  const { signOutUser, user } = use(AuthContext);
+  const handleSignOUt = () => {
+    signOutUser()
+      .then((result) => console.log(result))
+      .then((error) => console.log(error));
+  };
+
   const links = (
     <>
       <li>
@@ -64,8 +69,10 @@ const Navbar = () => {
           <ul className="menu menu-horizontal px-1">{links}</ul>
         </div>
         <div className="navbar-end">
-          <a className="btn">Button</a>
-          {userInfo?.user?.email}
+          <a className="btn" onClick={handleSignOUt}>
+            Button
+          </a>
+          {user?.email}
         </div>
       </div>
     </div>

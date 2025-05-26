@@ -1,10 +1,13 @@
-import React, { use } from "react";
+import React, { use, useState } from "react";
 import InputField from "../components/InputField";
 import Button from "../components/Button";
 import { AuthContext } from "../provider/AuthProvider";
+import { Link } from "react-router";
+import Swal from "sweetalert2";
 
 const SignUp = () => {
-  const { signUpUser } = use(AuthContext);
+  const { signUpUser, signInWithGoogle } = use(AuthContext);
+
   const handleSignUp = (e) => {
     e.preventDefault();
     console.log("oi");
@@ -12,13 +15,31 @@ const SignUp = () => {
     const data = new FormData(form);
     const { name, email, photo, password } = Object.fromEntries(data.entries());
     console.log(name, email, photo, password);
+    const regex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+    if (!regex.test(password)) {
+      Swal.fire({
+        icon: "error",
+        title:
+          "Password Must have an Uppercase, a Lowercase and at least 6 character",
+      });
+      return;
+    }
     signUpUser(email, password)
       .then((result) => {
-        console.log(result);
+        Swal.fire({ icon: "success", title: "Welcome to Nest Mates" });
       })
       .catch((error) => {
-        console.log(error);
+        Swal.fire({ icon: "error", title: `${error.message}` });
       });
+  };
+  const handleLoginWithGoogle = () => {
+    signInWithGoogle()
+      .then((result) =>
+        Swal.fire({ icon: "success", title: "Welcome to Nest Mates" })
+      )
+      .catch((error) =>
+        Swal.fire({ icon: "error", title: `${error.message}` })
+      );
   };
   return (
     <div>
@@ -69,7 +90,7 @@ const SignUp = () => {
                   type={"submit"}
                 ></Button>
               </form>
-              <div className="mt-6">
+              <div className="mt-6" onClick={handleLoginWithGoogle}>
                 <Button
                   text={"Log in with Google"}
                   width={"w-full"}
@@ -77,6 +98,12 @@ const SignUp = () => {
                   google={true}
                 ></Button>
               </div>
+              <p className="text-center text-white font-medium mt-5">
+                Already have an account? please,{" "}
+                <Link to="/logIn">
+                  <span className="text-blue-400">Log In</span>
+                </Link>
+              </p>
             </div>
           </div>
         </div>

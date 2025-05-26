@@ -10,6 +10,7 @@ const InputField = ({ legend, placeholder, name, type }) => {
           className="bg-white p-3 rounded-sm focus:outline-none"
           name={name}
           placeholder={placeholder}
+          required
         />
       </fieldset>
     </div>
