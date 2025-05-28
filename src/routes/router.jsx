@@ -6,6 +6,7 @@ import SignUp from "../pages/SignUp";
 import FeaturedPostDetails from "../pages/FeaturedPostDetails";
 import LoadingPage from "../pages/LoadingPage";
 import PrivateRoutes from "./PrivateRoutes";
+import AddToFindRoommate from "../pages/AddToFindRoommate";
 
 const router = createBrowserRouter([
   {
@@ -36,8 +37,8 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "/l",
-        Component: LoadingPage,
+        path: "/addToFindRoommate",
+        Component: AddToFindRoommate,
       },
     ],
   },

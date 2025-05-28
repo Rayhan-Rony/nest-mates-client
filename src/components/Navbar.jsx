@@ -16,7 +16,7 @@ const Navbar = () => {
         <NavLink to="/">Home</NavLink>
       </li>
       <li>
-        <NavLink>Add to Find Roommate,</NavLink>
+        <NavLink to="/addToFindRoommate">Add to Find Roommate</NavLink>
       </li>
       <li>
         <NavLink>Browse Listing</NavLink>
