@@ -7,6 +7,7 @@ import FeaturedPostDetails from "../pages/FeaturedPostDetails";
 import LoadingPage from "../pages/LoadingPage";
 import PrivateRoutes from "./PrivateRoutes";
 import AddToFindRoommate from "../pages/AddToFindRoommate";
+import BrowseListings from "../pages/BrowseListings";
 
 const router = createBrowserRouter([
   {
@@ -43,6 +44,11 @@ const router = createBrowserRouter([
             <AddToFindRoommate></AddToFindRoommate>
           </PrivateRoutes>
         ),
+      },
+      {
+        path: "/browseListings",
+        loader: () => fetch("http://localhost:3000/browseListing"),
+        element: <BrowseListings></BrowseListings>,
       },
     ],
   },
