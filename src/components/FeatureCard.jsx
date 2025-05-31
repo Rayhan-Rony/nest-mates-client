@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { LuCircle } from "react-icons/lu";
-
+import { TbCurrencyTaka } from "react-icons/tb";
 import { FaArrowRight } from "react-icons/fa";
 import { Link } from "react-router";
 
@@ -28,11 +28,18 @@ const FeatureCard = ({ post }) => {
             {post?.location.split(",")[0]}
           </div>
           <div className="badge border-none bg-linear-to-r from-[#871E3F] to-[#000A25]   text-[#F79E02] rancho font-bold p-4 ">
-            {post?.rent}
+            <TbCurrencyTaka size={20} />
+            {Number(post?.rent).toLocaleString()}
+          </div>
+          <div className="badge border-none bg-linear-to-r from-[#871E3F] to-[#000A25]   text-[#F79E02] rancho font-bold p-4 ">
+            {post?.Availability === "Yes" ? "Available" : "Not Available"}
           </div>
         </div>
 
+        <h2 className="card-title raleway font-bold">{post?.title}</h2>
         <h2 className="card-title raleway font-bold">{post?.name}</h2>
+        {/* <h2 className="card-title rancho font-bold">{post?.phone}</h2> */}
+
         <p className="flex items-center gap-2 raleway font-semibold">
           {post?.gender} <LuCircle className="font-bold" size={6} /> {post?.age}{" "}
           Years

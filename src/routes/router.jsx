@@ -38,7 +38,11 @@ const router = createBrowserRouter([
       },
       {
         path: "/addToFindRoommate",
-        Component: AddToFindRoommate,
+        element: (
+          <PrivateRoutes>
+            <AddToFindRoommate></AddToFindRoommate>
+          </PrivateRoutes>
+        ),
       },
     ],
   },

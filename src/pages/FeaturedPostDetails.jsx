@@ -1,6 +1,7 @@
 import React from "react";
 import { useLoaderData } from "react-router";
 import { BiLike } from "react-icons/bi";
+import { TbCurrencyTaka } from "react-icons/tb";
 
 const FeaturedPostDetails = () => {
   const singlePost = useLoaderData();
@@ -42,7 +43,10 @@ const FeaturedPostDetails = () => {
           </div>
           <div className="flex justify-between">
             <span className="text-gray-600">Budget</span>
-            <span>{singlePost?.rent} per month</span>
+            <div className="flex items-center gap-2">
+              <TbCurrencyTaka size={20} />
+              <span>{Number(singlePost?.rent).toLocaleString()} per month</span>
+            </div>
           </div>
           <div className="flex justify-between">
             <span className="text-gray-600">Accommodation for</span>
@@ -58,14 +62,14 @@ const FeaturedPostDetails = () => {
           <span className="flex items-center gap-4 text-gray-700">
             🚭 {singlePost?.smokingPreference}
           </span>
-          <span className="md:flex  hidden  items-center  gap-4 text-gray-700">
+          {/* <span className="md:flex  hidden  items-center  gap-4 text-gray-700">
             <span> 🤝 Interested in</span>
             {singlePost?.interests.map((interest) => (
               <span key={interest} className="text-[#2e64e0] ">
                 {interest}
               </span>
             ))}
-          </span>
+          </span> */}
         </div>
         <div className="text-left">
           <h4 className="font-semibold text-xl my-4">Description</h4>
