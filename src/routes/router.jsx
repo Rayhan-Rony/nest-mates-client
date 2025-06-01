@@ -8,6 +8,8 @@ import LoadingPage from "../pages/LoadingPage";
 import PrivateRoutes from "./PrivateRoutes";
 import AddToFindRoommate from "../pages/AddToFindRoommate";
 import BrowseListings from "../pages/BrowseListings";
+import MyListings from "../pages/MyListings";
+import UpdatePage from "../pages/UpdatePage";
 
 const router = createBrowserRouter([
   {
@@ -49,6 +51,24 @@ const router = createBrowserRouter([
         path: "/browseListings",
         loader: () => fetch("http://localhost:3000/browseListing"),
         element: <BrowseListings></BrowseListings>,
+      },
+      {
+        path: "/myListings",
+
+        element: (
+          <PrivateRoutes>
+            <MyListings></MyListings>
+          </PrivateRoutes>
+        ),
+      },
+      {
+        path: "/updatePage",
+
+        element: (
+          <PrivateRoutes>
+            <UpdatePage></UpdatePage>
+          </PrivateRoutes>
+        ),
       },
     ],
   },

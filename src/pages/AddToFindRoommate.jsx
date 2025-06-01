@@ -18,15 +18,15 @@ const AddToFindRoommate = () => {
       reset({ name: user?.displayName || " ", email: user?.email || " " });
     }
   }, [user, reset]);
-
+  const uid = user?.uid;
   const onSubmit = (data) => {
-    console.log(data);
+    console.log({ uid, ...data });
     fetch("http://localhost:3000/featuredPost", {
       method: "POST",
       headers: {
         "content-type": "application/json",
       },
-      body: JSON.stringify(data),
+      body: JSON.stringify({ ...data, uid }),
     })
       .then((res) => res.json())
       .then((data) => {

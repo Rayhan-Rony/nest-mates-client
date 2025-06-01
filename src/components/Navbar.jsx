@@ -22,7 +22,7 @@ const Navbar = () => {
         <NavLink to="/browseListings">Browse Listing</NavLink>
       </li>
       <li>
-        <NavLink>My Listings</NavLink>
+        <NavLink to="/myListings">My Listings</NavLink>
       </li>
       <li>
         <NavLink to="/login">Log In</NavLink>

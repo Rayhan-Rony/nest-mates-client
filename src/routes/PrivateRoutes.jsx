@@ -6,7 +6,7 @@ import Login from "../pages/Login";
 const PrivateRoutes = ({ children }) => {
   const { user, loading } = useContext(AuthContext);
   console.log(user);
-  console.log(children);
+  // console.log(children);
   if (!loading) {
     return <LoadingPage></LoadingPage>;
   }
