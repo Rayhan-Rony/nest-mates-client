@@ -10,11 +10,13 @@ import AddToFindRoommate from "../pages/AddToFindRoommate";
 import BrowseListings from "../pages/BrowseListings";
 import MyListings from "../pages/MyListings";
 import UpdatePage from "../pages/UpdatePage";
+import ErrorPage from "../pages/ErrorPage";
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component: MainLayout,
+    errorElement: <ErrorPage></ErrorPage>,
     children: [
       {
         index: true,

@@ -22,3 +22,6 @@
 .swiper-pagination {
   z-index: 30 !important;
 }
+.active {
+  color: #f79e02;
+}

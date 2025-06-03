@@ -1,10 +1,12 @@
-import React, { use } from "react";
+import React, { use, useState } from "react";
 import { Link, NavLink } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import { Tooltip } from "react-tooltip";
+import { RxAvatar } from "react-icons/rx";
 
 const Navbar = () => {
   const { signOutUser, user } = use(AuthContext);
+  const [imageHover, setImageHover] = useState(false);
   const handleSignOUt = () => {
     signOutUser()
       .then((result) => console.log(result))
@@ -29,7 +31,7 @@ const Navbar = () => {
         <NavLink to="/login">Log In</NavLink>
       </li>
       <li>
-        <NavLink to="/signup">sign up</NavLink>
+        <NavLink to="/signup">Sign up</NavLink>
       </li>
     </>
   );
@@ -67,21 +69,48 @@ const Navbar = () => {
           </a>
         </div>
         <div className="navbar-center hidden lg:flex">
-          <ul className="menu menu-horizontal px-1">{links}</ul>
+          <ul className="menu menu-horizontal px-1 ">{links}</ul>
         </div>
-        <div className="navbar-end">
-          <Tooltip
-            id="my-tooltip"
-            anchorSelect=".my-anchor-element"
-            className="z-50"
-          >
-            {user?.displayName}
-          </Tooltip>
-          <a className="my-anchor-element">
-            <span className="btn" onClick={handleSignOUt}>
-              Button
-            </span>
-          </a>
+        <div className="navbar-end relative ">
+          {user && (
+            <Tooltip
+              id="my-tooltip"
+              anchorSelect=".my-anchor-element"
+              className="z-50"
+            >
+              {user?.displayName}
+            </Tooltip>
+          )}
+
+          <div className="my-anchor-element  ">
+            <div>
+              <div className="avatar ">
+                <div className="w-12 rounded-full  ">
+                  {user ? (
+                    <>
+                      <img
+                        src={user?.photoURL}
+                        alt={user?.displayName}
+                        onMouseEnter={() => setImageHover(true)}
+                        // onMouseLeave={() => setImageHover(false)}
+                      />
+                    </>
+                  ) : (
+                    <RxAvatar size={42} />
+                  )}
+                </div>
+              </div>
+              {imageHover && (
+                <div className="absolute top-23 px-13 right-41 z-100 bg-[#1D232A]  ">
+                  <div>
+                    <p onClick={handleSignOUt} className="text-white">
+                      Log Out
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
           {user?.email}
         </div>
       </div>
