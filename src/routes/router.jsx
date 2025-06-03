@@ -62,7 +62,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "/updatePage",
+        path: "/updatePage/:id",
 
         element: (
           <PrivateRoutes>

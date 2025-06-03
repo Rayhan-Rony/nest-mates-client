@@ -83,7 +83,7 @@ const MyListings = () => {
 
                 {/* Actions Column */}
                 <div className="md:col-span-1 flex justify-end gap-2">
-                  <Link to={`/updatePage`}>
+                  <Link to={`/updatePage/${post?._id}`}>
                     <div className="badge flex items-center md:p-4 p-2 border-none hover:text-[#F79E02] bg-[#F79E02] rounded-lg text-white font-bold hover:bg-linear-to-r from-[#871E3F] to-[#000A25] hover:cursor-pointer raleway">
                       <div className="text-[12px] md:text-base">Update</div>
                     </div>

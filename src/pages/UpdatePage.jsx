@@ -1,9 +1,13 @@
 import React, { useContext, useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { AuthContext } from "../provider/AuthProvider";
+import { useParams } from "react-router";
+import Swal from "sweetalert2";
 
 const UpdatePage = () => {
   const { user } = useContext(AuthContext);
-  // console.log(user);
+  const { id } = useParams();
+  console.log(id);
   const {
     reset,
     register,
@@ -16,28 +20,28 @@ const UpdatePage = () => {
       reset({ name: user?.displayName || " ", email: user?.email || " " });
     }
   }, [user, reset]);
-  const uid = user?.uid;
+
   const onSubmit = (data) => {
-    console.log({ uid, ...data });
-    // fetch("http://localhost:3000/featuredPost", {
-    //   method: "POST",
-    //   headers: {
-    //     "content-type": "application/json",
-    //   },
-    //   body: JSON.stringify({ ...data, uid }),
-    // })
-    //   .then((res) => res.json())
-    //   .then((data) => {
-    //     console.log(data);
-    //     if (data.insertedId) {
-    //       Swal.fire({
-    //         title: "Thanks for your post.",
-    //         icon: "success",
-    //         draggable: true,
-    //       });
-    //       reset();
-    //     }
-    //   });
+    console.log(data);
+    fetch(`http://localhost:3000/browseListing/${id}`, {
+      method: "PUT",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(data),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        console.log(data);
+        // if (data.insertedId) {
+        //   Swal.fire({
+        //     title: "Thanks for your post.",
+        //     icon: "success",
+        //     draggable: true,
+        //   });
+        //   reset();
+        // }
+      });
   };
 
   console.log(watch("title")); // watch input value by passing the name of it
@@ -45,7 +49,7 @@ const UpdatePage = () => {
     <div className=" bg-[url('https://i.ibb.co/VYXMVhXy/images.jpg')]">
       <div className="w-11/12 mx-auto">
         <h1 className="md:text-4xl text-2xl rancho font-bold text-[#F79E02] text-center py-14">
-          Add your post to find a perfect match
+          Update your post to find a perfect match
         </h1>
         <form
           onSubmit={handleSubmit(onSubmit)}
@@ -56,7 +60,7 @@ const UpdatePage = () => {
             <input
               placeholder="Enter your post  title"
               type="text"
-              {...register("title", { required: true })}
+              {...register("title")}
               className=" bg-white p-3 rounded-sm focus:outline-none w-full"
             />
           </div>
@@ -64,7 +68,7 @@ const UpdatePage = () => {
             <input
               placeholder="Enter your location"
               type="text"
-              {...register("location", { required: true })}
+              {...register("location")}
               className=" bg-white p-3 rounded-sm focus:outline-none w-full"
             />
           </div>
@@ -72,13 +76,13 @@ const UpdatePage = () => {
             <input
               placeholder="Enter rent amount in taka"
               type="number"
-              {...register("rent", { required: true })}
+              {...register("rent")}
               className="bg-white p-3 rounded-sm focus:outline-none w-full"
             />
           </div>
           <div className="rounded-sm p-[1px] bg-linear-to-l from-[#871E3F] via-[#062369] to-[#000A25]">
             <select
-              {...register("gender", { required: true })}
+              {...register("gender")}
               defaultValue={""}
               className="bg-white p-3 rounded-sm focus:outline-none w-full"
             >
@@ -93,7 +97,7 @@ const UpdatePage = () => {
             <input
               placeholder="Enter your profession name"
               type="text"
-              {...register("profession", { required: true })}
+              {...register("profession")}
               className="bg-white p-3 rounded-sm focus:outline-none w-full"
             />
           </div>
@@ -101,13 +105,13 @@ const UpdatePage = () => {
             <input
               placeholder="Enter your age"
               type="number"
-              {...register("age", { required: true })}
+              {...register("age")}
               className="bg-white p-3 rounded-sm focus:outline-none w-full"
             />
           </div>
           <div className="rounded-sm p-[1px] bg-linear-to-l from-[#871E3F] via-[#062369] to-[#000A25]">
             <select
-              {...register("accommodationFor", { required: true })}
+              {...register("accommodationFor")}
               defaultValue={""}
               className="bg-white p-3 rounded-sm focus:outline-none w-full"
             >
@@ -120,7 +124,7 @@ const UpdatePage = () => {
           </div>
           <div className="rounded-sm p-[1px] bg-linear-to-l from-[#871E3F] via-[#062369] to-[#000A25]">
             <select
-              {...register("smokingPreference", { required: true })}
+              {...register("smokingPreference")}
               defaultValue={""}
               className="bg-white p-3 rounded-sm focus:outline-none w-full"
             >
@@ -136,7 +140,7 @@ const UpdatePage = () => {
             <input
               placeholder="Enter a short description"
               type="text"
-              {...register("description", { required: true })}
+              {...register("description")}
               className="bg-white p-3 rounded-sm focus:outline-none w-full"
             />
           </div>
@@ -144,7 +148,7 @@ const UpdatePage = () => {
             <input
               placeholder="Enter Your phone number"
               type="tel"
-              {...register("phone", { required: true })}
+              {...register("phone")}
               className="bg-white p-3 rounded-sm focus:outline-none w-full"
             />
           </div>
@@ -152,7 +156,7 @@ const UpdatePage = () => {
             <input
               placeholder="Enter Photo URL"
               type="text"
-              {...register("imageUrl", { required: true })}
+              {...register("imageUrl")}
               className="bg-white p-3 rounded-sm focus:outline-none w-full"
             />
           </div>
@@ -160,14 +164,14 @@ const UpdatePage = () => {
             <input
               placeholder="Enter you are interested in"
               type="text"
-              {...register("interests", { required: true })}
+              {...register("interests")}
               className="bg-white p-3 rounded-sm focus:outline-none w-full"
             />
           </div>
 
           <div className="rounded-sm p-[1px] bg-linear-to-l from-[#871E3F] via-[#062369] to-[#000A25]">
             <input
-              {...register("moveInDate", { required: true })}
+              {...register("moveInDate")}
               type="date"
               className="bg-white p-3 rounded-sm focus:outline-none w-full"
             />
@@ -175,7 +179,7 @@ const UpdatePage = () => {
           <div className="rounded-sm p-[1px] bg-linear-to-l from-[#871E3F] via-[#062369] to-[#000A25]">
             <input
               type="email"
-              {...register("email", { required: true })}
+              {...register("email")}
               value={user?.email || " "}
               readOnly
               className="bg-white p-3 rounded-sm focus:outline-none w-full"
@@ -186,7 +190,7 @@ const UpdatePage = () => {
               type="text"
               value={user?.displayName || " "}
               readOnly
-              {...register("name", { required: true })}
+              {...register("name")}
               className="bg-white p-3 rounded-sm focus:outline-none w-full"
             />
           </div>
@@ -200,7 +204,7 @@ const UpdatePage = () => {
             Availability
             <label className="flex items-center gap-2">
               <input
-                {...register("Availability", { required: true })}
+                {...register("Availability")}
                 type="radio"
                 value="Yes"
                 className="border"
@@ -210,7 +214,7 @@ const UpdatePage = () => {
             <label className="flex items-center gap-2">
               <input
                 className="border "
-                {...register("Availability", { required: true })}
+                {...register("Availability")}
                 type="radio"
                 value="No"
               />
@@ -223,14 +227,9 @@ const UpdatePage = () => {
           {errors.exampleRequired && <span>This field is required</span>}
           <input
             type="submit"
-            value={"Add To Find Roommate"}
+            value={"Update To Find Roommate"}
             className=" lg:py-4 py-2 rounded-lg hover:bg-linear-to-r from-[#871E3F] to-[#000A25] hover:cursor-pointer hover:text-[#F79E02] bg-[#F79E02] raleway font-bold text-white duration-1000 transition  ${width} flex items-center justify-center gap-3"
           />
-          {/* <Button
-          text={"Add To Find Roommate"}
-          width={"w-full"}
-          type={"submit"}
-        ></Button> */}
         </form>
       </div>
     </div>
