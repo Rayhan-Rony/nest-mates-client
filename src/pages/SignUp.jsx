@@ -44,12 +44,10 @@ const SignUp = () => {
   return (
     <div>
       <div
-        className={`bg-[url("https://i.ibb.co/VpwQNt2J/7.jpg")] bg-cover relative min-h-[calc(100vh-66px)]`}
+        className={`bg-[url("https://i.ibb.co/VpwQNt2J/7.jpg")] bg-cover relative min-h-[calc(100vh-66px)] flex justify-center items-center py-4`}
       >
-        <div className="w-full bg-gradient-to-t from-[#46344E] via-[#8c52a4] z-10  to-[#eea72b] absolute h-full opacity-60 ">
-          {/* bg-[#46344E] */}
-        </div>
-        <div className="relative z-20 lg:top-1/12 lg:left-1/4 lg:p-20 top-20 px-4 rounded-2xl lg:w-1/2  w-full ">
+        <div className="w-full bg-gradient-to-t from-[#46344E] via-[#8c52a4] z-10  to-[#eea72b] absolute h-full opacity-60 "></div>
+        <div className="relative z-20  px-4 rounded-2xl lg:w-1/2  w-full ">
           <div className="">
             <h1 className=" lg:text-4xl font-bold text-center rancho my-6 text-3xl">
               Sign Up

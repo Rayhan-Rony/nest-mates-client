@@ -1,6 +1,7 @@
 import React, { use } from "react";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
+import { Tooltip } from "react-tooltip";
 
 const Navbar = () => {
   const { signOutUser, user } = use(AuthContext);
@@ -56,7 +57,7 @@ const Navbar = () => {
             </div>
             <ul
               tabIndex={0}
-              className="menu menu-sm dropdown-content bg-[#46344E] rounded-box z-1 mt-3 w-52 p-2 shadow"
+              className="menu menu-sm dropdown-content  bg-linear-to-l from-[#871E3F] via-[#062369] to-[#000A25] rounded-box z-1 mt-3 w-52 p-2 shadow"
             >
               {links}
             </ul>
@@ -69,8 +70,17 @@ const Navbar = () => {
           <ul className="menu menu-horizontal px-1">{links}</ul>
         </div>
         <div className="navbar-end">
-          <a className="btn" onClick={handleSignOUt}>
-            Button
+          <Tooltip
+            id="my-tooltip"
+            anchorSelect=".my-anchor-element"
+            className="z-50"
+          >
+            {user?.displayName}
+          </Tooltip>
+          <a className="my-anchor-element">
+            <span className="btn" onClick={handleSignOUt}>
+              Button
+            </span>
           </a>
           {user?.email}
         </div>
