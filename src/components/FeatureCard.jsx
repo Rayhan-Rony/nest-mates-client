@@ -24,14 +24,14 @@ const FeatureCard = ({ post }) => {
       </div>
       <div className="card-body relative ">
         <div className="absolute -top-4 space-x-3">
-          <div className="bg-linear-to-r from-[#871E3F] to-[#000A25] badge border-none  text-[#F79E02] rancho font-bold p-4  ">
+          <div className="bg-linear-to-r from-[#871E3F] to-[#000A25] badge border-none  text-[#F79E02] rancho font-bold md:p-4 p-2   ">
             {post?.location.split(",")[0]}
           </div>
-          <div className="badge border-none bg-linear-to-r from-[#871E3F] to-[#000A25]   text-[#F79E02] rancho font-bold p-4 ">
+          <div className="badge border-none bg-linear-to-r from-[#871E3F] to-[#000A25]   text-[#F79E02] rancho font-bold md:p-4 p-2 ">
             <TbCurrencyTaka size={20} />
             {Number(post?.rent).toLocaleString()}
           </div>
-          <div className="badge border-none bg-linear-to-r from-[#871E3F] to-[#000A25]   text-[#F79E02] rancho font-bold p-4 ">
+          <div className="badge border-none bg-linear-to-r from-[#871E3F] to-[#000A25]   text-[#F79E02] rancho font-bold md:p-4 p-2 ">
             {post?.Availability === "Yes" ? "Available" : "Not Available"}
           </div>
         </div>
