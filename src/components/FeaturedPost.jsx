@@ -3,7 +3,7 @@ import FeatureCard from "./FeatureCard";
 
 const FeaturedPost = ({ posts }) => {
   return (
-    <div className="bg-[url('https://i.ibb.co/C5KVYrXj/5630939-1.jpg')] bg-cover">
+    <div>
       <div className="max-w-11/12 mx-auto pb-16 ">
         <div className="md:pt-20 pt-10 pb-14 space-y-6 ">
           <h1 className="md:text-4xl text-2xl rancho font-bold text-[#F79E02] text-center">
