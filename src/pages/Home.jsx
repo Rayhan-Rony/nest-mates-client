@@ -3,6 +3,7 @@ import Banner from "../components/Banner";
 import FeaturedPost from "../components/FeaturedPost";
 import { useLoaderData } from "react-router";
 import Faq from "../components/Faq";
+import Testimonials from "../components/Testimonials";
 
 const Home = () => {
   const posts = useLoaderData();
@@ -12,6 +13,7 @@ const Home = () => {
       <Banner></Banner>
       <FeaturedPost posts={posts}></FeaturedPost>
       <Faq></Faq>
+      <Testimonials></Testimonials>
     </div>
   );
 };
