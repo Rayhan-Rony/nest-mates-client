@@ -4,7 +4,7 @@ import { Link, useLoaderData } from "react-router";
 
 const BrowseListings = () => {
   const allListings = useLoaderData();
-  console.log(allListings);
+
   return (
     <div>
       <div className="w-11/12 mx-auto ">
@@ -13,7 +13,6 @@ const BrowseListings = () => {
         </h1>
         <div className="overflow-x-auto pb-24">
           <table className="table table-zebra ">
-            {/* head */}
             <thead className="text-base">
               <tr>
                 <th>Name</th>
@@ -23,7 +22,6 @@ const BrowseListings = () => {
               </tr>
             </thead>
             <tbody>
-              {/* row  */}
               {allListings.map((listing) => (
                 <tr key={listing._id} className="hover:bg-base-300">
                   <td>
@@ -51,7 +49,6 @@ const BrowseListings = () => {
                   </td>
                   <th>
                     <div className="flex justify-end ">
-                      {/* `/featuredPostDetails/${post?._id}` */}
                       <Link to={`/featuredPostDetails/${listing?._id}`}>
                         <div className=" badge flex items-center md:p-4 p-1 border-none hover:text-[#F79E02]   bg-[#F79E02] rounded-lg text-white font-bold hover:bg-linear-to-r from-[#871E3F] to-[#000A25] hover:cursor-pointer raleway  ">
                           <div className="text-[10px] md:text-base">

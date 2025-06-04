@@ -1,14 +1,11 @@
-// Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FaArrowRight } from "react-icons/fa";
 
-// Import Swiper styles
 import "swiper/css";
 import "swiper/css/effect-fade";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 
-// import required modules
 import { EffectFade, Autoplay, Pagination, Navigation } from "swiper/modules";
 
 const Banner = () => {

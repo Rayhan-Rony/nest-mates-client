@@ -6,13 +6,12 @@ import Swal from "sweetalert2";
 
 const MyListings = () => {
   const { user } = use(AuthContext);
-  // console.log(user?.email);
+
   const [userPost, setUserPost] = useState([]);
   useEffect(() => {
     fetch(`http://localhost:3000/browseListing/${user?.uid}`)
       .then((res) => res.json())
       .then((data) => {
-        // console.log(data);
         setUserPost(data);
       });
   }, []);
@@ -26,14 +25,12 @@ const MyListings = () => {
       cancelButtonColor: "#d33",
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
-      console.log(result);
       if (result.isConfirmed) {
         fetch(`http://localhost:3000/browseListing/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())
           .then((data) => {
-            console.log(data);
             if (data.deletedCount > 0) {
               setUserPost((prevPosts) =>
                 prevPosts.filter((posts) => posts._id !== id)
@@ -61,8 +58,6 @@ const MyListings = () => {
             </div>
 
             <div className="pb-24 raleway">
-              {/* Table Header (Mimicking <thead>) */}
-              {/* Using CSS Grid for column layout on larger screens, Flex for wrapping on smaller */}
               <div className="hidden md:grid grid-cols-[1.5fr_0.8fr_1fr_0.8fr] items-center text-base font-semibold border-b-2 border-base-300 py-3 px-4">
                 <div className="col-span-1">Name</div>
                 <div className="col-span-1 text-left">Rent</div>
@@ -70,11 +65,8 @@ const MyListings = () => {
                 <div className="col-span-1 text-right">Actions</div>
               </div>
 
-              {/* here */}
               <div className="space-y-4 md:space-y-0">
-                {/* Add vertical space between rows on mobile */}
                 {userPost.map((post, index) => (
-                  // Each "row" is now a div. Apply zebra striping based on index.
                   <div
                     key={post._id}
                     className={`
@@ -89,7 +81,6 @@ const MyListings = () => {
                 gap-y-3 md:gap-y-0
               `}
                   >
-                    {/* Name Column (Mimicking <td>) */}
                     <div className="flex items-center gap-3 md:col-span-1">
                       <div className="avatar">
                         <div className="mask mask-squircle h-12 w-12">
@@ -104,7 +95,6 @@ const MyListings = () => {
                       </div>
                     </div>
 
-                    {/* Rent Column */}
                     <div className="md:col-span-1 text-lg font-medium md:text-left rancho">
                       <span className="md:hidden font-semibold text-gray-500">
                         Rent:{" "}
@@ -112,7 +102,6 @@ const MyListings = () => {
                       {Number(post?.rent).toLocaleString()}
                     </div>
 
-                    {/* Current Status Column */}
                     <div className="md:col-span-1 text-lg font-medium md:text-left">
                       <span className="md:hidden font-semibold text-gray-500">
                         Status:{" "}
@@ -122,7 +111,6 @@ const MyListings = () => {
                         : "Not Available"}
                     </div>
 
-                    {/* Actions Column */}
                     <div className="md:col-span-1 flex justify-end gap-2">
                       <Link to={`/updatePage/${post?._id}`}>
                         <div className="badge flex items-center md:p-4 p-2 border-none hover:text-[#F79E02] bg-[#F79E02] rounded-lg text-white font-bold hover:bg-linear-to-r from-[#871E3F] to-[#000A25] hover:cursor-pointer raleway">

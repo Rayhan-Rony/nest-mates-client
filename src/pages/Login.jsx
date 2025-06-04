@@ -11,27 +11,23 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  console.log(location.state);
+
   const handleLogin = (e) => {
     e.preventDefault();
     const form = e.target;
     const data = new FormData(form);
-    console.log(data.entries());
+
     const { email, password } = Object.fromEntries(data.entries());
 
     signInUser(email, password)
       .then((result) => {
         Swal.fire({
-          // icon: "error",
           icon: "success",
           title: "Welcome to Nest Mates",
-          // text: "Something went wrong!",
         });
         navigate(location?.state ? location?.state : "/");
       })
       .catch((error) => {
-        console.log(error.message);
-
         Swal.fire({ icon: "error", title: `${error?.message}` });
       });
   };
@@ -39,10 +35,8 @@ const Login = () => {
     signInWithGoogle()
       .then((result) => {
         Swal.fire({
-          // icon: "error",
           icon: "success",
           title: "Welcome to Nest Mates",
-          // text: "Something went wrong!",
         });
         navigate(location?.state ? location?.state : "/");
       })

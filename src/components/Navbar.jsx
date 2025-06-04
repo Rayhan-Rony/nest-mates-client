@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import { Tooltip } from "react-tooltip";
 import { RxAvatar } from "react-icons/rx";
-import { MdOutlineDarkMode } from "react-icons/md";
+
 import { ThemesContext } from "../provider/ThemesProvider";
 
 const Navbar = () => {
@@ -12,8 +12,8 @@ const Navbar = () => {
   const [imageHover, setImageHover] = useState(false);
   const handleSignOUt = () => {
     signOutUser()
-      .then((result) => console.log(result))
-      .then((error) => console.log(error));
+      .then((result) => {})
+      .then((error) => {});
     setImageHover(false);
   };
 

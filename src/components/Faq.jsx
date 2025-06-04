@@ -7,7 +7,7 @@ const Faq = () => {
       .then((res) => res.json())
       .then((data) => setFaq(data));
   }, []);
-  console.log(faq);
+
   return (
     <div>
       <section>

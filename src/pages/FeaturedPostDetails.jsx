@@ -1,4 +1,4 @@
-import React, { use, useContext, useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import { useLoaderData } from "react-router";
 import { BiLike } from "react-icons/bi";
 import { TbCurrencyTaka } from "react-icons/tb";
@@ -7,9 +7,9 @@ import Swal from "sweetalert2";
 
 const FeaturedPostDetails = () => {
   const { user } = use(AuthContext);
-  console.log(user);
+
   const singlePost = useLoaderData();
-  console.log(singlePost);
+
   const [likesCount, setLikesCount] = useState(singlePost?.likeCount || 0);
   const [showNumber, setShowNumber] = useState(false);
   const id = singlePost?._id;
@@ -21,13 +21,6 @@ const FeaturedPostDetails = () => {
       },
       body: JSON.stringify({ id, likesCount }),
     });
-    //  fetch("http://localhost:3000/featuredPost", {
-    //   method: "POST",
-    //   headers: {
-    //     "content-type": "application/json",
-    //   },
-    //   body: JSON.stringify({ ...data, uid }),
-    // })
   }, [likesCount, setLikesCount, id]);
   return (
     <div className="max-w-11/12 mx-auto raleway">

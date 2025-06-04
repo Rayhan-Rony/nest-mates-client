@@ -13,15 +13,14 @@ const SignUp = () => {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  console.log(location.state);
 
   const handleSignUp = (e) => {
     e.preventDefault();
-    console.log("oi");
+
     const form = e.target;
     const data = new FormData(form);
     const { name, email, photo, password } = Object.fromEntries(data.entries());
-    console.log(name, email, photo, password);
+
     const regex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
     if (!regex.test(password)) {
       Swal.fire({
@@ -34,7 +33,7 @@ const SignUp = () => {
     signUpUser(email, password)
       .then((result) => {
         Swal.fire({ icon: "success", title: "Welcome to Nest Mates" });
-        console.log(result);
+
         form.reset();
 
         if (result?.user) {
@@ -46,7 +45,7 @@ const SignUp = () => {
                 photoURL: photo,
               };
               setUser(updatedUser);
-              console.log("update");
+
               navigate(location?.state ? location?.state : "/");
             })
             .catch((error) => {

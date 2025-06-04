@@ -5,7 +5,7 @@ import Swal from "sweetalert2";
 
 const AddToFindRoommate = () => {
   const { user } = useContext(AuthContext);
-  // console.log(user);
+
   const {
     reset,
     register,
@@ -20,7 +20,6 @@ const AddToFindRoommate = () => {
   }, [user, reset]);
   const uid = user?.uid;
   const onSubmit = (data) => {
-    console.log({ uid, ...data });
     fetch("http://localhost:3000/featuredPost", {
       method: "POST",
       headers: {
@@ -30,7 +29,6 @@ const AddToFindRoommate = () => {
     })
       .then((res) => res.json())
       .then((data) => {
-        console.log(data);
         if (data.insertedId) {
           Swal.fire({
             title: "Thanks for your post.",
@@ -42,22 +40,6 @@ const AddToFindRoommate = () => {
       });
   };
 
-  console.log(watch("title")); // watch input value by passing the name of it
-  //   {
-  //     "imageUrl": "https://placehold.co/400x300/46344E/F79E02?text=Imran",
-  //     "name": "Imran Ali",
-  //     "gender": "Male",
-  //     "age": 30,
-  //     "location": "Dhaka, Mirpur 1",
-  //     "rent": "৳ 11,000",
-  //     "description": "IT professional looking for a male roommate. I'm neat, responsible, and enjoy a quiet evening after work. I'm into fitness and occasionally go for runs. Prefer someone who is mature and respectful of shared boundaries.",
-  //     "interests": ["Fitness", "Tech", "Running", "Documentaries"],
-  //     "profession": "IT Professional",
-  //     "accommodationFor": "Single",
-  //     "moveInDate": "July 31",
-  //     "smokingPreference": "Non-smoker",
-  //     "readyToMove": true
-  //   }
   return (
     <div className=" bg-[url('https://i.ibb.co/VYXMVhXy/images.jpg')]">
       <div className="w-11/12 mx-auto">

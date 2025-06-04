@@ -7,10 +7,10 @@ import Testimonials from "../components/Testimonials";
 import { ThemesContext } from "../provider/ThemesProvider";
 
 const Home = () => {
-  const { darkTheme, setDarkTheme } = use(ThemesContext);
-  // console.log(theme);
+  const { darkTheme } = use(ThemesContext);
+
   const posts = useLoaderData();
-  // console.log(posts);
+
   return (
     <div
       className="bg-[url('https://i.ibb.co/C5KVYrXj/5630939-1.jpg')] bg-cover "

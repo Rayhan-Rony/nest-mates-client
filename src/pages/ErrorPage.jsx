@@ -1,5 +1,5 @@
 import React from "react";
-import { DiVisualstudio } from "react-icons/di";
+
 import { Link } from "react-router";
 
 const ErrorPage = () => {

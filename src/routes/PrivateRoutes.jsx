@@ -6,8 +6,7 @@ import { Navigate, useLocation } from "react-router";
 
 const PrivateRoutes = ({ children }) => {
   const { user, loading } = useContext(AuthContext);
-  console.log(user);
-  // console.log(children);
+
   const location = useLocation();
   if (!loading) {
     return <LoadingPage></LoadingPage>;

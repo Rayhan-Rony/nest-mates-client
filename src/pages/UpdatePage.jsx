@@ -7,7 +7,7 @@ import Swal from "sweetalert2";
 const UpdatePage = () => {
   const { user } = useContext(AuthContext);
   const { id } = useParams();
-  console.log(id);
+
   const {
     reset,
     register,
@@ -22,7 +22,6 @@ const UpdatePage = () => {
   }, [user, reset]);
 
   const onSubmit = (data) => {
-    console.log(data);
     fetch(`http://localhost:3000/browseListing/${id}`, {
       method: "PUT",
       headers: {
@@ -31,20 +30,9 @@ const UpdatePage = () => {
       body: JSON.stringify(data),
     })
       .then((res) => res.json())
-      .then((data) => {
-        console.log(data);
-        // if (data.insertedId) {
-        //   Swal.fire({
-        //     title: "Thanks for your post.",
-        //     icon: "success",
-        //     draggable: true,
-        //   });
-        //   reset();
-        // }
-      });
+      .then((data) => {});
   };
 
-  console.log(watch("title")); // watch input value by passing the name of it
   return (
     <div className=" bg-[url('https://i.ibb.co/VYXMVhXy/images.jpg')]">
       <div className="w-11/12 mx-auto">
@@ -55,7 +43,6 @@ const UpdatePage = () => {
           onSubmit={handleSubmit(onSubmit)}
           className="flex flex-col gap-6 pb-14"
         >
-          {/* register your input into the hook by invoking the "register" function */}
           <div className="rounded-sm p-[1px] bg-linear-to-l from-[#871E3F] via-[#062369] to-[#000A25]">
             <input
               placeholder="Enter your post  title"
@@ -195,11 +182,6 @@ const UpdatePage = () => {
             />
           </div>
 
-          {/* <input
-          type="text"
-          {...register("name", { required: true })}
-          className="border"
-        /> */}
           <div className="flex items-center gap-4 text-white">
             Availability
             <label className="flex items-center gap-2">
@@ -221,9 +203,7 @@ const UpdatePage = () => {
               No
             </label>
           </div>
-          {/* include validation with required or other standard HTML validation rules */}
 
-          {/* errors will return when field validation fails  */}
           {errors.exampleRequired && <span>This field is required</span>}
           <input
             type="submit"

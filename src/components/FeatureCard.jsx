@@ -38,7 +38,6 @@ const FeatureCard = ({ post }) => {
 
         <h2 className="card-title raleway font-bold">{post?.title}</h2>
         <h2 className="card-title raleway font-bold">{post?.name}</h2>
-        {/* <h2 className="card-title rancho font-bold">{post?.phone}</h2> */}
 
         <p className="flex items-center gap-2 raleway font-semibold">
           {post?.gender} <LuCircle className="font-bold" size={6} /> {post?.age}{" "}
