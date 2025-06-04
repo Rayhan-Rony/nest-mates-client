@@ -3,14 +3,18 @@ import { Link, NavLink } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import { Tooltip } from "react-tooltip";
 import { RxAvatar } from "react-icons/rx";
+import { MdOutlineDarkMode } from "react-icons/md";
+import { ThemesContext } from "../provider/ThemesProvider";
 
 const Navbar = () => {
   const { signOutUser, user } = use(AuthContext);
+  const { darkTheme, setDarkTheme } = use(ThemesContext);
   const [imageHover, setImageHover] = useState(false);
   const handleSignOUt = () => {
     signOutUser()
       .then((result) => console.log(result))
       .then((error) => console.log(error));
+    setImageHover(false);
   };
 
   const links = (
@@ -27,11 +31,24 @@ const Navbar = () => {
       <li>
         <NavLink to="/myListings">My Listings</NavLink>
       </li>
-      <li>
-        <NavLink to="/login">Log In</NavLink>
-      </li>
-      <li>
-        <NavLink to="/signup">Sign up</NavLink>
+      {user?.email ? (
+        <></>
+      ) : (
+        <>
+          <li>
+            <NavLink to="/login">Log In</NavLink>
+          </li>
+          <li>
+            <NavLink to="/signup">Sign up</NavLink>
+          </li>
+        </>
+      )}
+      {/* <MdOutlineDarkMode className="mt-1" size={24} />s */}
+      <li onClick={() => setDarkTheme(!darkTheme)}>
+        <btn className="btn btn-ghost">
+          {" "}
+          {darkTheme ? "☀️ Light" : "🌙 Dark"}
+        </btn>
       </li>
     </>
   );
@@ -64,9 +81,12 @@ const Navbar = () => {
               {links}
             </ul>
           </div>
-          <a className="btn btn-ghost text-xl rancho text-[#F79E02]">
+          <Link
+            to={"/"}
+            className="btn btn-ghost text-xl rancho text-[#F79E02]"
+          >
             NestMates
-          </a>
+          </Link>
         </div>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1 ">{links}</ul>
@@ -85,7 +105,7 @@ const Navbar = () => {
           <div className="my-anchor-element  ">
             <div>
               <div className="avatar ">
-                <div className="w-12 rounded-full  ">
+                <div className="md:w-12 w-9 rounded-full  ">
                   {user ? (
                     <>
                       <img
@@ -100,18 +120,23 @@ const Navbar = () => {
                   )}
                 </div>
               </div>
-              {imageHover && (
-                <div className="absolute top-23 px-13 right-41 z-100 bg-[#1D232A]  ">
-                  <div>
-                    <p onClick={handleSignOUt} className="text-white">
-                      Log Out
-                    </p>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
-          {user?.email}
+
+          <div
+            className={`absolute cursor-pointer   px-2 py-1 md:right-14 right-9  ${
+              imageHover ? "top-2 " : "-top-20 "
+            } z-100 bg-[#1D232A] font-bold rounded-sm transition-all duration-1000  `}
+          >
+            <div>
+              <p
+                onClick={handleSignOUt}
+                className="text-white md:text-base text-sm"
+              >
+                Log Out
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

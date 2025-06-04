@@ -1,12 +1,19 @@
-import React, { use } from "react";
+import React, { use, useState } from "react";
 import InputField from "../components/InputField";
 import Button from "../components/Button";
 import { AuthContext } from "../provider/AuthProvider";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import Swal from "sweetalert2";
+import { IoMdEyeOff } from "react-icons/io";
+import { IoMdEye } from "react-icons/io";
 
 const SignUp = () => {
-  const { signUpUser, signInWithGoogle } = use(AuthContext);
+  const { signUpUser, signInWithGoogle, updateUser, setUser } =
+    use(AuthContext);
+  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+  console.log(location.state);
 
   const handleSignUp = (e) => {
     e.preventDefault();
@@ -27,6 +34,25 @@ const SignUp = () => {
     signUpUser(email, password)
       .then((result) => {
         Swal.fire({ icon: "success", title: "Welcome to Nest Mates" });
+        console.log(result);
+        form.reset();
+
+        if (result?.user) {
+          updateUser({ displayName: name, photoURL: photo })
+            .then((updateResult) => {
+              const updatedUser = {
+                ...result.user,
+                displayName: name,
+                photoURL: photo,
+              };
+              setUser(updatedUser);
+              console.log("update");
+              navigate(location?.state ? location?.state : "/");
+            })
+            .catch((error) => {
+              Swal.fire({ icon: "error", title: `${error.message}` });
+            });
+        }
       })
       .catch((error) => {
         Swal.fire({ icon: "error", title: `${error.message}` });
@@ -34,9 +60,11 @@ const SignUp = () => {
   };
   const handleLoginWithGoogle = () => {
     signInWithGoogle()
-      .then((result) =>
-        Swal.fire({ icon: "success", title: "Welcome to Nest Mates" })
-      )
+      .then((result) => {
+        Swal.fire({ icon: "success", title: "Welcome to Nest Mates" });
+        navigate(location?.state ? location?.state : "/");
+        setUser(result?.user);
+      })
       .catch((error) =>
         Swal.fire({ icon: "error", title: `${error.message}` })
       );
@@ -69,12 +97,24 @@ const SignUp = () => {
                   type={"text"}
                   name={"email"}
                 ></InputField>
-                <InputField
-                  legend={"Password"}
-                  placeholder={"Enter Your Password"}
-                  type={"password"}
-                  name={"password"}
-                ></InputField>
+                <div className="relative">
+                  <InputField
+                    legend={"Password"}
+                    placeholder={"Enter Your Password"}
+                    type={showPassword ? "text" : "password"}
+                    name={"password"}
+                  ></InputField>
+                  <span
+                    className="absolute top-11 right-5"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? (
+                      <IoMdEyeOff size={20} />
+                    ) : (
+                      <IoMdEye size={20} />
+                    )}
+                  </span>
+                </div>
                 <InputField
                   legend={"Photo"}
                   placeholder={"Enter Your Photo URL"}

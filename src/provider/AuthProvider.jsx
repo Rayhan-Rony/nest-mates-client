@@ -5,6 +5,7 @@ import {
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
+  updateProfile,
 } from "firebase/auth";
 import React, { createContext, useEffect, useState } from "react";
 import { auth } from "../firebase/firebase.config";
@@ -27,6 +28,9 @@ const AuthProvider = ({ children }) => {
   const signOutUser = () => {
     return signOut(auth);
   };
+  const updateUser = (updatedUserInfo) => {
+    return updateProfile(auth.currentUser, updatedUserInfo);
+  };
 
   const userInfo = {
     signUpUser,
@@ -37,6 +41,7 @@ const AuthProvider = ({ children }) => {
     signOutUser,
     loading,
     setLoading,
+    updateUser,
   };
 
   useEffect(() => {

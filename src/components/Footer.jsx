@@ -26,10 +26,21 @@ const Footer = () => {
         </nav>
         <nav>
           <h6 className="footer-title">Social</h6>
-          <a className="link link-hover">Twitter</a>
-          <a className="link link-hover">Instagram</a>
-          <a className="link link-hover">Facebook</a>
-          <a className="link link-hover">GitHub</a>
+
+          <a
+            href="https://www.facebook.com/jobayer.ahmedrony.92"
+            className="link link-hover"
+            target="_blank"
+          >
+            Facebook
+          </a>
+          <a
+            href="https://github.com/Rayhan-Rony"
+            className="link link-hover"
+            target="_blank"
+          >
+            GitHub
+          </a>
         </nav>
         <nav>
           <h6 className="footer-title">Explore</h6>

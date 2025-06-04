@@ -15,7 +15,7 @@ const Faq = () => {
           <h2 className="md:text-4xl text-2xl rancho font-bold text-[#F79E02] text-center mb-4">
             Frequently Asked Questions
           </h2>
-          <p className="mt-4 mb-8 md:text-center text-justify md:w-2/4 md:mx-auto">
+          <p className="mt-4 mb-8 md:text-center text-justify md:w-2/4 md:mx-auto text-white">
             Browse through our most frequently asked questions to find the
             information you need. If you can't find what you're looking for,
             feel free to contact us directly!It's natural to have a few queries.
@@ -25,7 +25,7 @@ const Faq = () => {
           <div className="space-y-4 ">
             {faq.map((faqItem) => (
               <details
-                className="w-full  rounded-lg bg-white dark:bg-[#1D232A]"
+                className="w-full card bg-base-100  rounded-lg "
                 key={faqItem?._id}
               >
                 <summary className="px-4 py-6 mb-2 focus:outline-none focus-visible:dark:ring-violet-600">

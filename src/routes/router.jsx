@@ -17,6 +17,7 @@ const router = createBrowserRouter([
     path: "/",
     Component: MainLayout,
     errorElement: <ErrorPage></ErrorPage>,
+    hydrateFallbackElement: <LoadingPage></LoadingPage>,
     children: [
       {
         index: true,

@@ -4,7 +4,7 @@ import { Link } from "react-router";
 
 const ErrorPage = () => {
   return (
-    <div className="min-h-screen flex justify-center items-center">
+    <div className="min-h-screen flex justify-center items-center p-5">
       <div className=" space-y-5">
         <h1 className="text-5xl text-center raleway font-bold">404</h1>
         <p className="text-2xl">

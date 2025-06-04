@@ -1,12 +1,17 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import Button from "../components/Button";
 import InputField from "../components/InputField";
 import { AuthContext } from "../provider/AuthProvider";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import Swal from "sweetalert2";
+import { IoMdEye, IoMdEyeOff } from "react-icons/io";
 
 const Login = () => {
   const { signInUser, signInWithGoogle } = useContext(AuthContext);
+  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+  console.log(location.state);
   const handleLogin = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -19,9 +24,10 @@ const Login = () => {
         Swal.fire({
           // icon: "error",
           icon: "success",
-          title: "Log in successful",
+          title: "Welcome to Nest Mates",
           // text: "Something went wrong!",
         });
+        navigate(location?.state ? location?.state : "/");
       })
       .catch((error) => {
         console.log(error.message);
@@ -38,6 +44,7 @@ const Login = () => {
           title: "Welcome to Nest Mates",
           // text: "Something went wrong!",
         });
+        navigate(location?.state ? location?.state : "/");
       })
       .catch((error) =>
         Swal.fire({ icon: "error", title: `${error.message}` })
@@ -62,12 +69,24 @@ const Login = () => {
                 type={"text"}
                 name={"email"}
               ></InputField>
-              <InputField
-                legend={"Password"}
-                placeholder={"Enter Your Password"}
-                type={"password"}
-                name={"password"}
-              ></InputField>
+              <div className="relative">
+                <InputField
+                  legend={"Password"}
+                  placeholder={"Enter Your Password"}
+                  type={showPassword ? "text" : "password"}
+                  name={"password"}
+                ></InputField>
+                <span
+                  className="absolute top-11 right-5"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? (
+                    <IoMdEyeOff size={20} />
+                  ) : (
+                    <IoMdEye size={20} />
+                  )}
+                </span>
+              </div>
 
               <Button text={"Log In"} width={"w-full"} type={"submit"}></Button>
             </form>

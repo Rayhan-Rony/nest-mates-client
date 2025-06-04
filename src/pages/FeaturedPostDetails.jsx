@@ -1,13 +1,39 @@
-import React from "react";
+import React, { use, useContext, useEffect, useState } from "react";
 import { useLoaderData } from "react-router";
 import { BiLike } from "react-icons/bi";
 import { TbCurrencyTaka } from "react-icons/tb";
+import { AuthContext } from "../provider/AuthProvider";
+import Swal from "sweetalert2";
 
 const FeaturedPostDetails = () => {
+  const { user } = use(AuthContext);
+  console.log(user);
   const singlePost = useLoaderData();
   console.log(singlePost);
+  const [likesCount, setLikesCount] = useState(singlePost?.likeCount || 0);
+  const [showNumber, setShowNumber] = useState(false);
+  const id = singlePost?._id;
+  useEffect(() => {
+    fetch("http://localhost:3000/featuredPost", {
+      method: "PATCH",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ id, likesCount }),
+    });
+    //  fetch("http://localhost:3000/featuredPost", {
+    //   method: "POST",
+    //   headers: {
+    //     "content-type": "application/json",
+    //   },
+    //   body: JSON.stringify({ ...data, uid }),
+    // })
+  }, [likesCount, setLikesCount, id]);
   return (
     <div className="max-w-11/12 mx-auto raleway">
+      <h2 className="rancho font-bold text-[#F79E02] text-right mt-4">
+        {likesCount} People interested in
+      </h2>
       <div className=" mt-12 md:p-20 p-6 bg-white rounded-2xl shadow-md text-center border border-gray-200">
         {/* Profile image */}
         <div className="flex justify-center mb-4">
@@ -23,19 +49,7 @@ const FeaturedPostDetails = () => {
           {singlePost?.gender} · {singlePost?.age} years ·{" "}
           {singlePost?.profession}
         </p>
-        {/* Tags
-        <div className="flex flex-wrap justify-center gap-2 mt-3">
-          <span className="bg-yellow-400 text-white text-sm px-3 py-1 rounded-full font-medium">
-            Featured
-          </span>
-          <span className="bg-green-500 text-white text-sm px-3 py-1 rounded-full font-medium">
-            Free to message
-          </span>
-          <span className="bg-red-500 text-white text-sm px-3 py-1 rounded-full font-medium">
-            Team up
-          </span>
-        </div> */}
-        {/* Details */}
+
         <div className="mt-4 text-left space-y-6">
           <div className="flex justify-between">
             <span className="text-gray-600">Location</span>
@@ -62,23 +76,33 @@ const FeaturedPostDetails = () => {
           <span className="flex items-center gap-4 text-gray-700">
             🚭 {singlePost?.smokingPreference}
           </span>
-          {/* <span className="md:flex  hidden  items-center  gap-4 text-gray-700">
-            <span> 🤝 Interested in</span>
-            {singlePost?.interests.map((interest) => (
-              <span key={interest} className="text-[#2e64e0] ">
-                {interest}
-              </span>
-            ))}
-          </span> */}
         </div>
         <div className="text-left">
           <h4 className="font-semibold text-xl my-4">Description</h4>
           <p className="text-gray-600">{singlePost?.description}</p>
         </div>
-        <div className="flex justify-end">
+        <div
+          className="flex justify-end items-end flex-col"
+          onClick={() => {
+            user?.email === singlePost?.email
+              ? Swal.fire({
+                  icon: "error",
+                  title: `You can't like your own post`,
+                })
+              : setLikesCount(likesCount + 1);
+            setShowNumber(true);
+          }}
+        >
           <div className=" badge flex items-center p-4 border-none hover:text-[#F79E02]   bg-[#F79E02] rounded-lg text-white font-bold hover:bg-linear-to-r from-[#871E3F] to-[#000A25] hover:cursor-pointer raleway  ">
             <div>Like</div>
             <BiLike />
+          </div>
+          <div
+            className={`${
+              showNumber ? "flex" : "hidden"
+            }  badge  items-center p-4 border-none hover:text-[#F79E02]   bg-[#F79E02] rounded-lg text-white font-bold hover:bg-linear-to-r from-[#871E3F] to-[#000A25] hover:cursor-pointer rancho  `}
+          >
+            <div>{singlePost?.phone}</div>
           </div>
         </div>
       </div>
