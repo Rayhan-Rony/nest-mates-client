@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 const Faq = () => {
   const [faq, setFaq] = useState([]);
   useEffect(() => {
-    fetch("http://localhost:3000/faq")
+    fetch("https://nest-mates-server.vercel.app/faq")
       .then((res) => res.json())
       .then((data) => setFaq(data));
   }, []);

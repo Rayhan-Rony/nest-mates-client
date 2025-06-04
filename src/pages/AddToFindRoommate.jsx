@@ -20,7 +20,7 @@ const AddToFindRoommate = () => {
   }, [user, reset]);
   const uid = user?.uid;
   const onSubmit = (data) => {
-    fetch("http://localhost:3000/featuredPost", {
+    fetch("https://nest-mates-server.vercel.app/featuredPost", {
       method: "POST",
       headers: {
         "content-type": "application/json",

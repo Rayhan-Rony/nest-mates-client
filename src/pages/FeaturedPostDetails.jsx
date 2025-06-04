@@ -14,7 +14,7 @@ const FeaturedPostDetails = () => {
   const [showNumber, setShowNumber] = useState(false);
   const id = singlePost?._id;
   useEffect(() => {
-    fetch("http://localhost:3000/featuredPost", {
+    fetch("https://nest-mates-server.vercel.app/featuredPost", {
       method: "PATCH",
       headers: {
         "content-type": "application/json",

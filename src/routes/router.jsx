@@ -21,7 +21,8 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        loader: () => fetch("http://localhost:3000/featuredPost"),
+        loader: () =>
+          fetch("https://nest-mates-server.vercel.app/featuredPost"),
         Component: Home,
       },
       {
@@ -35,7 +36,9 @@ const router = createBrowserRouter([
       {
         path: "/featuredPostDetails/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/featuredPost/${params.id}`),
+          fetch(
+            `https://nest-mates-server.vercel.app/featuredPost/${params.id}`
+          ),
         element: (
           <PrivateRoutes>
             <FeaturedPostDetails></FeaturedPostDetails>
@@ -52,7 +55,8 @@ const router = createBrowserRouter([
       },
       {
         path: "/browseListings",
-        loader: () => fetch("http://localhost:3000/browseListing"),
+        loader: () =>
+          fetch("https://nest-mates-server.vercel.app/browseListing"),
         element: <BrowseListings></BrowseListings>,
       },
       {

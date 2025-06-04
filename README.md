@@ -1,8 +1,8 @@
-# [Nest Mates](https://tech-box-dd988.web.app)
+# [Nest Mates](https://nestmates-client.web.app)
 
 Nest Mates is a modern web application designed to connect individuals seeking roommates or shared accommodations. It provides a platform where users can easily browse listings, create their own profiles, and interact with potential housemates, ensuring a community-driven and personalized experience for finding the perfect living arrangement.
 
-Please visit the TechBox website [here](https://tech-box-dd988.web.app).
+Please visit the TechBox website [here](https://nestmates-client.web.app).
 
 ## Tools and Technologies
 

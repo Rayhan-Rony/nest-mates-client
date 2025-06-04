@@ -22,7 +22,7 @@ const UpdatePage = () => {
   }, [user, reset]);
 
   const onSubmit = (data) => {
-    fetch(`http://localhost:3000/browseListing/${id}`, {
+    fetch(`https://nest-mates-server.vercel.app/browseListing/${id}`, {
       method: "PUT",
       headers: {
         "content-type": "application/json",

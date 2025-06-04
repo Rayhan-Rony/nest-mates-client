@@ -9,7 +9,7 @@ const MyListings = () => {
 
   const [userPost, setUserPost] = useState([]);
   useEffect(() => {
-    fetch(`http://localhost:3000/browseListing/${user?.uid}`)
+    fetch(`https://nest-mates-server.vercel.app/browseListing/${user?.uid}`)
       .then((res) => res.json())
       .then((data) => {
         setUserPost(data);
@@ -26,7 +26,7 @@ const MyListings = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:3000/browseListing/${id}`, {
+        fetch(`https://nest-mates-server.vercel.app/browseListing/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())
